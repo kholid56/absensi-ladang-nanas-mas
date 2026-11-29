@@ -8,7 +8,7 @@
     * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
     body { margin: 0; background: #f0f4f1; color: #222; }
     .header { background: linear-gradient(135deg, #1b5e20, #2e7d32); color: #fff; text-align: center; padding: 20px 15px; border-radius: 0 0 20px 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
-    .badge { background: #fbc02d; color: #1b5e20; font-weight: 800; padding: 4px 12px; border-radius: 20px; font-size: 11px; letter-spacing: 0.5px; }
+    .badge { background: #fbc02d; color: #1b5e20; font-weight: 800; padding: 4px 12px; border-radius: 20px; font-size: 11px; }
     .header h2 { margin: 8px 0 4px; font-size: 20px; }
     .clock { font-size: 12px; opacity: 0.9; margin-bottom: 12px; }
     .nav-btns { display: flex; justify-content: center; gap: 10px; }
@@ -19,17 +19,17 @@
     .card { background: #fff; border-radius: 14px; padding: 20px; box-shadow: 0 3px 15px rgba(0,0,0,0.06); margin-bottom: 20px; }
     .card-emp { max-width: 480px; margin: 0 auto; }
     h3 { margin-top: 0; color: #1b5e20; font-size: 18px; border-bottom: 2px solid #e8f5e9; padding-bottom: 8px; }
-    label { display: block; font-weight: 600; font-size: 13px; margin: 12px 0 5px; color: #333; }
-    select, input { width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; background: #fff; }
-    .gps-box { margin: 14px 0; padding: 10px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; background: #e3f2fd; color: #0d47a1; }
+    label { display: block; font-weight: 600; font-size: 13px; margin: 12px 0 5px; }
+    select, input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; background: #fff; }
+    .gps-box { margin: 14px 0; padding: 10px; border-radius: 8px; font-size: 13px; font-weight: 600; background: #e3f2fd; color: #0d47a1; }
     .gps-ok { background: #e8f5e9; color: #1b5e20; border: 1px solid #a5d6a7; }
     .gps-err { background: #ffebee; color: #b71c1c; border: 1px solid #ef9a9a; }
     .cam-box { text-align: center; margin: 14px 0; }
     video, #photoPreview { width: 100%; max-height: 280px; object-fit: cover; border-radius: 10px; background: #111; }
     video { transform: scaleX(-1); }
     canvas { display: none; }
-    .btn { border: none; padding: 11px 16px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 14px; transition: 0.2s; }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn { border: none; padding: 11px 16px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 14px; }
+    .btn:disabled { opacity: 0.6; }
     .btn-cam { background: #e8f5e9; color: #1b5e20; border: 1px solid #2e7d32; margin-top: 8px; width: 100%; }
     .btn-row { display: flex; gap: 10px; margin-top: 15px; }
     .btn-masuk { background: #2e7d32; color: #fff; flex: 1; }
@@ -44,7 +44,7 @@
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 9px 10px; border-bottom: 1px solid #eee; text-align: left; }
-    th { background: #e8f5e9; color: #1b5e20; font-weight: 700; }
+    th { background: #e8f5e9; color: #1b5e20; }
     .tag-aktif { background: #c8e6c9; color: #1b5e20; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: bold; }
     .tag-non { background: #ffcdd2; color: #b71c1c; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: bold; }
     .modal-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 999; padding: 15px; }
@@ -52,7 +52,6 @@
   </style>
 </head>
 <body>
-
   <div class="header">
     <span class="badge">SISTEM ABSENSI DIGITAL</span>
     <h2>PT LADANG NANAS MAS</h2>
@@ -62,19 +61,12 @@
       <button class="btn-tab-adm" onclick="switchView('admin')">Dasbor Admin</button>
     </div>
   </div>
-
   <div class="container">
-    
-    <!-- 1. VIEW KARYAWAN -->
     <div id="view-karyawan">
       <div class="card card-emp">
         <h3>Form Kehadiran Karyawan</h3>
-        
         <label>Pilih Nama / NIK Karyawan</label>
-        <select id="empSelect">
-          <option value="">-- Memuat Daftar 42 Karyawan... --</option>
-        </select>
-
+        <select id="empSelect"><option value="">-- Memuat Daftar Karyawan... --</option></select>
         <label>Pilih Shift Kerja</label>
         <select id="shiftSelect">
           <option value="Reguler">Reguler</option>
@@ -83,79 +75,52 @@
           <option value="OPERATOR_SHIFT_1">Operator Produksi Shift 1 (06:00 - 13:00)</option>
           <option value="OPERATOR_SHIFT_2">Operator Produksi Shift 2 (13:00 - 19:00)</option>
         </select>
-
         <div id="gpsStatus" class="gps-box">Mendeteksi lokasi GPS Anda...</div>
-
         <div class="cam-box">
-          <video id="video" autoplay playsinline></video>
+          <video id="video" autoplay playsinline muted></video>
           <canvas id="canvas"></canvas>
           <img id="photoPreview" class="hidden" />
           <button type="button" class="btn btn-cam" id="btnSnap" onclick="takeSnapshot()">Ambil Foto Selfie</button>
           <button type="button" class="btn btn-cam hidden" id="btnRetake" onclick="retakePhoto()">Ulangi Foto</button>
         </div>
-
         <div class="btn-row">
           <button class="btn btn-masuk" onclick="sendAttendance('MASUK', this)">ABSEN MASUK</button>
           <button class="btn btn-pulang" onclick="sendAttendance('PULANG', this)">ABSEN PULANG</button>
         </div>
       </div>
     </div>
-
-    <!-- 2. VIEW LOGIN ADMIN -->
     <div id="view-admin-login" class="hidden">
       <div class="card card-emp">
         <h3>Login Admin PT Ladang Nanas Mas</h3>
-        <label>Username Admin</label>
-        <input type="text" id="admUser" placeholder="Masukkan username (abdulfatah)">
-        <label>PIN Keamanan</label>
-        <input type="password" id="admPin" placeholder="Masukkan PIN">
-        <button class="btn btn-masuk" style="width:100%; margin-top:16px;" onclick="doAdminLogin()">Masuk Dasbor</button>
+        <label>Username Admin</label><input type="text" id="admUser" placeholder="abdulfatah">
+        <label>PIN Keamanan</label><input type="password" id="admPin" placeholder="Masukkan PIN">
+        <button class="btn btn-masuk" style="width:100%; margin-top:16px;" onclick="doAdminLogin(this)">Masuk Dasbor</button>
       </div>
     </div>
-
-    <!-- 3. VIEW DASBOR ADMIN -->
     <div id="view-admin-dash" class="hidden">
       <div class="card">
         <div class="adm-header">
           <h3 style="margin:0; border:none;">Dasbor Admin: <span id="adminNameDisplay"></span></h3>
           <button class="btn btn-pulang btn-sm" onclick="logoutAdmin()">Keluar</button>
         </div>
-
         <div class="adm-tabs">
           <button class="active" onclick="showAdminTab('tab-absensi', this)">Log Absensi</button>
           <button onclick="showAdminTab('tab-karyawan', this)">Data 42 Karyawan</button>
           <button onclick="showAdminTab('tab-pengaturan', this)">Lokasi & Pengaturan</button>
         </div>
-
         <div id="tab-absensi" class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Tanggal</th><th>Nama</th><th>Shift</th><th>Masuk</th><th>Pulang</th><th>Jarak</th><th>Foto</th></tr>
-            </thead>
-            <tbody id="tblAbsensiBody"></tbody>
-          </table>
+          <table><thead><tr><th>Tanggal</th><th>Nama</th><th>Shift</th><th>Masuk</th><th>Pulang</th><th>Jarak</th><th>Foto</th></tr></thead><tbody id="tblAbsensiBody"></tbody></table>
         </div>
-
         <div id="tab-karyawan" class="table-wrap hidden">
-          <table>
-            <thead>
-              <tr><th>ID</th><th>NIK</th><th>Nama</th><th>Bagian</th><th>Jabatan</th><th>Status</th><th>Aksi</th></tr>
-            </thead>
-            <tbody id="tblKaryawanBody"></tbody>
-          </table>
+          <table><thead><tr><th>ID</th><th>NIK</th><th>Nama</th><th>Bagian</th><th>Jabatan</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="tblKaryawanBody"></tbody></table>
         </div>
-
         <div id="tab-pengaturan" class="hidden">
-          <p style="font-size:13px; color:#555;">Ubah titik koordinat (Latitude/Longitude) lokasi PT Ladang Nanas Mas atau batas jarak radius absen di bawah ini:</p>
           <div id="settingsFormContainer"></div>
-          <button class="btn btn-primary" onclick="saveAdminSettings()">Simpan Pengaturan Lokasi & Jadwal</button>
+          <button class="btn btn-primary" onclick="saveAdminSettings(this)">Simpan Pengaturan</button>
         </div>
       </div>
     </div>
-
   </div>
-
-  <!-- MODAL EDIT KARYAWAN -->
   <div id="editEmpModal" class="modal-bg hidden">
     <div class="modal-card">
       <h3>Edit Data Karyawan</h3>
@@ -165,91 +130,62 @@
       <label>Bagian</label><input type="text" id="editEmpBagian">
       <label>Jabatan</label><input type="text" id="editEmpJabatan">
       <label>Shift Default</label><input type="text" id="editEmpShift">
-      <label>Status</label>
-      <select id="editEmpStatus">
-        <option value="Aktif">Aktif</option>
-        <option value="Nonaktif">Nonaktif</option>
-      </select>
-      <div class="btn-row">
-        <button class="btn btn-masuk" onclick="submitEditEmployee()">Simpan</button>
-        <button class="btn btn-pulang" onclick="closeModal()">Batal</button>
-      </div>
+      <label>Status</label><select id="editEmpStatus"><option value="Aktif">Aktif</option><option value="Nonaktif">Nonaktif</option></select>
+      <div class="btn-row"><button class="btn btn-masuk" onclick="submitEditEmployee()">Simpan</button><button class="btn btn-pulang" onclick="closeModal()">Batal</button></div>
     </div>
   </div>
-
   <script>
-    let appSettings = {};
-    let currentLat = null, currentLng = null, currentDistance = 999999;
-    let capturedPhoto = null;
-    let loggedInAdmin = null;
+    const API_URL = 'https://google.com';
+    let appSettings = {}, currentLat = null, currentLng = null, currentDistance = 999999, capturedPhoto = null, loggedInAdmin = null;
+    function getCol(row, idx) { return row.slice(idx, idx + 1).pop(); }
+    setInterval(function() { document.getElementById('clock').innerText = new Date().toLocaleString('id-ID', { dateStyle: 'full', timeStyle: 'medium' }); }, 1000);
 
-    setInterval(function() {
-      document.getElementById('clock').innerText = new Date().toLocaleString('id-ID', { dateStyle: 'full', timeStyle: 'medium' });
-    }, 1000);
-
-    window.onload = function() {
+    window.onload = async function() {
       startCamera();
-      google.script.run.withSuccessHandler(function(data) {
+      try {
+        const res = await fetch(API_URL + '?action=init');
+        const data = await res.json();
         appSettings = data.settings;
         const select = document.getElementById('empSelect');
         select.innerHTML = '<option value="">-- Pilih Nama Anda --</option>';
-        data.employees.forEach(function(e) {
-          select.innerHTML += '<option value="' + e.id + '">' + e.nama + ' (' + e.nik + ')</option>';
-        });
+        data.employees.forEach(function(e) { select.innerHTML += '<option value="' + e.id + '">' + e.nama + ' (' + e.nik + ')</option>'; });
         initGPS();
-      }).getInitialData();
+      } catch (err) { alert('Gagal memuat data server: ' + err.message); }
     };
 
     function startCamera() {
       if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-        navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } })
+        navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false })
           .then(function(stream) { document.getElementById('video').srcObject = stream; })
-          .catch(function() { alert('Izin kamera ditolak atau kamera tidak tersedia.'); });
+          .catch(function(err) { alert('Mohon izinkan akses kamera: ' + err.message); });
       }
     }
 
     function takeSnapshot() {
-      const video = document.getElementById('video');
-      const canvas = document.getElementById('canvas');
+      const video = document.getElementById('video'), canvas = document.getElementById('canvas');
       if (!video.videoWidth) return alert('Kamera belum siap, tunggu sebentar.');
-      canvas.width = video.videoWidth;
-      canvas.height = video.videoHeight;
+      canvas.width = video.videoWidth; canvas.height = video.videoHeight;
       const ctx = canvas.getContext('2d');
-      ctx.translate(canvas.width, 0);
-      ctx.scale(-1, 1);
-      ctx.drawImage(video, 0, 0);
+      ctx.translate(canvas.width, 0); ctx.scale(-1, 1); ctx.drawImage(video, 0, 0);
       capturedPhoto = canvas.toDataURL('image/jpeg', 0.7);
-      
       document.getElementById('photoPreview').src = capturedPhoto;
       document.getElementById('photoPreview').classList.remove('hidden');
-      video.classList.add('hidden');
-      document.getElementById('btnSnap').classList.add('hidden');
-      document.getElementById('btnRetake').classList.remove('hidden');
+      video.classList.add('hidden'); document.getElementById('btnSnap').classList.add('hidden'); document.getElementById('btnRetake').classList.remove('hidden');
     }
 
     function retakePhoto() {
       capturedPhoto = null;
       document.getElementById('photoPreview').classList.add('hidden');
-      document.getElementById('video').classList.remove('hidden');
-      document.getElementById('btnSnap').classList.remove('hidden');
-      document.getElementById('btnRetake').classList.add('hidden');
+      document.getElementById('video').classList.remove('hidden'); document.getElementById('btnSnap').classList.remove('hidden'); document.getElementById('btnRetake').classList.add('hidden');
     }
 
     function initGPS() {
-      if (!navigator.geolocation) {
-        document.getElementById('gpsStatus').innerText = 'Perangkat tidak mendukung GPS.';
-        return;
-      }
+      if (!navigator.geolocation) { document.getElementById('gpsStatus').innerText = 'Perangkat tidak mendukung GPS.'; return; }
       navigator.geolocation.watchPosition(function(pos) {
-        currentLat = pos.coords.latitude;
-        currentLng = pos.coords.longitude;
-        const targetLat = parseFloat(appSettings.LAT_KANTOR || 0);
-        const targetLng = parseFloat(appSettings.LNG_KANTOR || 0);
-        const maxRad = parseFloat(appSettings.RADIUS_METER || 100);
-        
+        currentLat = pos.coords.latitude; currentLng = pos.coords.longitude;
+        const targetLat = parseFloat(appSettings.LAT_KANTOR || 0), targetLng = parseFloat(appSettings.LNG_KANTOR || 0), maxRad = parseFloat(appSettings.RADIUS_METER || 100);
         currentDistance = calcDistance(currentLat, currentLng, targetLat, targetLng);
         const statusEl = document.getElementById('gpsStatus');
-        
         if (currentDistance <= maxRad) {
           statusEl.className = 'gps-box gps-ok';
           statusEl.innerHTML = 'Lokasi Valid! Jarak Anda: ' + Math.round(currentDistance) + 'm (Maks: ' + maxRad + 'm)';
@@ -257,152 +193,89 @@
           statusEl.className = 'gps-box gps-err';
           statusEl.innerHTML = 'Di Luar Radius! Jarak Anda: ' + Math.round(currentDistance) + 'm (Maks: ' + maxRad + 'm)';
         }
-      }, function() {
-        document.getElementById('gpsStatus').innerText = 'Mohon aktifkan GPS / izin lokasi di HP Anda.';
-      }, { enableHighAccuracy: true });
+      }, function() { document.getElementById('gpsStatus').innerText = 'Mohon aktifkan GPS / izin lokasi di HP Anda.'; }, { enableHighAccuracy: true });
     }
 
     function calcDistance(lat1, lon1, lat2, lon2) {
-      const R = 6371e3;
-      const p1 = lat1 * Math.PI/180, p2 = lat2 * Math.PI/180;
-      const dp = (lat2-lat1) * Math.PI/180, dl = (lon2-lon1) * Math.PI/180;
+      const R = 6371e3, p1 = lat1 * Math.PI/180, p2 = lat2 * Math.PI/180, dp = (lat2-lat1) * Math.PI/180, dl = (lon2-lon1) * Math.PI/180;
       const a = Math.sin(dp/2)*Math.sin(dp/2) + Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)*Math.sin(dl/2);
       return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
     }
 
-    function sendAttendance(type, btn) {
-      const empId = document.getElementById('empSelect').value;
-      const shift = document.getElementById('shiftSelect').value;
+    async function sendAttendance(type, btn) {
+      const empId = document.getElementById('empSelect').value, shift = document.getElementById('shiftSelect').value;
       if (!empId) return alert('Silakan pilih nama karyawan terlebih dahulu!');
       if (!capturedPhoto) return alert('Silakan ambil foto selfie terlebih dahulu!');
       if (currentLat === null) return alert('Sedang mencari sinyal GPS...');
-
-      btn.disabled = true;
-      btn.innerText = 'Mengirim...';
-
-      google.script.run.withSuccessHandler(function(res) {
-        alert(res.message);
-        btn.disabled = false;
-        btn.innerText = 'ABSEN ' + type;
-        if (res.success) retakePhoto();
-      }).submitAttendance({
-        employeeId: empId, type: type, lat: currentLat, lng: currentLng,
-        distance: currentDistance, photoBase64: capturedPhoto, shift: shift
-      });
+      btn.disabled = true; btn.innerText = 'Mengirim...';
+      try {
+        const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'absen', payload: { employeeId: empId, type: type, lat: currentLat, lng: currentLng, distance: currentDistance, photoBase64: capturedPhoto, shift: shift } }) });
+        const data = await res.json();
+        alert(data.message);
+        if (data.success) retakePhoto();
+      } catch (err) { alert('Gagal mengirim absen: ' + err.message); }
+      finally { btn.disabled = false; btn.innerText = 'ABSEN ' + type; }
     }
 
     function switchView(view) {
       document.getElementById('view-karyawan').classList.add('hidden');
       document.getElementById('view-admin-login').classList.add('hidden');
       document.getElementById('view-admin-dash').classList.add('hidden');
-
       if (view === 'karyawan') document.getElementById('view-karyawan').classList.remove('hidden');
       else if (view === 'admin') {
-        if (loggedInAdmin) {
-          document.getElementById('view-admin-dash').classList.remove('hidden');
-          loadAdminData();
-        } else {
-          document.getElementById('view-admin-login').classList.remove('hidden');
-        }
+        if (loggedInAdmin) { document.getElementById('view-admin-dash').classList.remove('hidden'); loadAdminData(); }
+        else { document.getElementById('view-admin-login').classList.remove('hidden'); }
       }
     }
 
-    function doAdminLogin() {
-      const user = document.getElementById('admUser').value;
-      const pin = document.getElementById('admPin').value;
-      google.script.run.withSuccessHandler(function(res) {
-        if (res.success) {
-          loggedInAdmin = res.admin;
-          document.getElementById('adminNameDisplay').innerText = res.admin.nama;
-          switchView('admin');
-        } else {
-          alert(res.message);
-        }
-      }).loginAdmin(user, pin);
+    async function doAdminLogin(btn) {
+      const user = document.getElementById('admUser').value, pin = document.getElementById('admPin').value;
+      btn.disabled = true; btn.innerText = 'Memeriksa...';
+      try {
+        const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'loginAdmin', username: user, pin: pin }) });
+        const data = await res.json();
+        if (data.success) { loggedInAdmin = data.admin; document.getElementById('adminNameDisplay').innerText = data.admin.nama; switchView('admin'); }
+        else { alert(data.message); }
+      } catch (err) { alert('Gagal login: ' + err.message); }
+      finally { btn.disabled = false; btn.innerText = 'Masuk Dasbor'; }
     }
 
-    function logoutAdmin() {
-      loggedInAdmin = null;
-      switchView('karyawan');
-    }
-
+    function logoutAdmin() { loggedInAdmin = null; switchView('karyawan'); }
     function showAdminTab(tabId, el) {
       document.querySelectorAll('.adm-tabs button').forEach(function(b) { b.classList.remove('active'); });
       el.classList.add('active');
-      ['tab-absensi', 'tab-karyawan', 'tab-pengaturan'].forEach(function(id) {
-        document.getElementById(id).classList.add('hidden');
-      });
+      ['tab-absensi', 'tab-karyawan', 'tab-pengaturan'].forEach(function(id) { document.getElementById(id).classList.add('hidden'); });
       document.getElementById(tabId).classList.remove('hidden');
     }
 
-    function loadAdminData() {
-      google.script.run.withSuccessHandler(function(data) {
-        const absBody = document.getElementById('tblAbsensiBody');
-        absBody.innerHTML = data.absensi.map(function(r) {
-          let linkM = r[11] ? '<a href="' + r[11] + '" target="_blank">Masuk</a>' : '';
-          let linkP = r[14] ? ' | <a href="' + r[14] + '" target="_blank">Pulang</a>' : '';
-          return '<tr><td>' + r[1] + '</td><td><b>' + r[3] + '</b></td><td>' + r[5] + '</td>' +
-                 '<td>' + r[6] + '</td><td>' + (r[7] || '-') + '</td><td>' + r[15] + 'm</td>' +
-                 '<td>' + linkM + linkP + '</td></tr>';
-        }).join('');
-
-        const empBody = document.getElementById('tblKaryawanBody');
-        empBody.innerHTML = data.karyawan.map(function(e) {
-          let tag = e[5] === 'Aktif' ? '<span class="tag-aktif">Aktif</span>' : '<span class="tag-non">Nonaktif</span>';
-          return '<tr><td>' + e[0] + '</td><td>' + e[1] + '</td><td><b>' + e[2] + '</b></td>' +
-                 '<td>' + e[3] + '</td><td>' + e[4] + '</td><td>' + tag + '</td>' +
-                 '<td><button class="btn btn-tab-adm btn-sm" onclick=\'openEditEmp(' + JSON.stringify(e) + ')\'>Edit</button></td></tr>';
-        }).join('');
-
-        const setCont = document.getElementById('settingsFormContainer');
-        setCont.innerHTML = data.pengaturan.map(function(s) {
-          return '<label>' + s[0] + ' <span style="font-weight:normal; color:#666;">(' + s[2] + ')</span></label>' +
-                 '<input type="text" class="setting-input" data-key="' + s[0] + '" value="' + s[1] + '">';
-        }).join('');
-      }).getAdminDashboardData();
+    async function loadAdminData() {
+      const res = await fetch(API_URL + '?action=adminData');
+      const data = await res.json();
+      document.getElementById('tblAbsensiBody').innerHTML = data.absensi.map(function(r) {
+        const fM = getCol(r, 11), fP = getCol(r, 14);
+        return '<tr><td>' + getCol(r, 1) + '</td><td><b>' + getCol(r, 3) + '</b></td><td>' + getCol(r, 5) + '</td><td>' + getCol(r, 6) + '</td><td>' + (getCol(r, 7) || '-') + '</td><td>' + getCol(r, 15) + 'm</td><td>' + (fM ? '<a href="' + fM + '" target="_blank">Masuk</a>' : '') + (fP ? ' | <a href="' + fP + '" target="_blank">Pulang</a>' : '') + '</td></tr>';
+      }).join('');
+      document.getElementById('tblKaryawanBody').innerHTML = data.karyawan.map(function(e) {
+        const st = getCol(e, 5);
+        return '<tr><td>' + getCol(e, 0) + '</td><td>' + getCol(e, 1) + '</td><td><b>' + getCol(e, 2) + '</b></td><td>' + getCol(e, 3) + '</td><td>' + getCol(e, 4) + '</td><td>' + (st === 'Aktif' ? '<span class="tag-aktif">Aktif</span>' : '<span class="tag-non">Nonaktif</span>') + '</td><td><button class="btn btn-tab-adm btn-sm" onclick=\'openEditEmp(' + JSON.stringify(e) + ')\'>Edit</button></td></tr>';
+      }).join('');
+      document.getElementById('settingsFormContainer').innerHTML = data.pengaturan.map(function(s) {
+        return '<label>' + getCol(s, 0) + ' <span style="font-weight:normal; color:#666;">(' + getCol(s, 2) + ')</span></label><input type="text" class="setting-input" data-key="' + getCol(s, 0) + '" value="' + getCol(s, 1) + '">';
+      }).join('');
     }
 
     function openEditEmp(e) {
-      document.getElementById('editEmpId').value = e[0];
-      document.getElementById('editEmpNik').value = e[1];
-      document.getElementById('editEmpNama').value = e[2];
-      document.getElementById('editEmpBagian').value = e[3];
-      document.getElementById('editEmpJabatan').value = e[4];
-      document.getElementById('editEmpStatus').value = e[5];
-      document.getElementById('editEmpShift').value = e[6];
-      document.getElementById('editEmpModal').classList.remove('hidden');
+      document.getElementById('editEmpId').value = getCol(e, 0); document.getElementById('editEmpNik').value = getCol(e, 1); document.getElementById('editEmpNama').value = getCol(e, 2);
+      document.getElementById('editEmpBagian').value = getCol(e, 3); document.getElementById('editEmpJabatan').value = getCol(e, 4); document.getElementById('editEmpStatus').value = getCol(e, 5);
+      document.getElementById('editEmpShift').value = getCol(e, 6); document.getElementById('editEmpModal').classList.remove('hidden');
     }
-
-    function closeModal() {
-      document.getElementById('editEmpModal').classList.add('hidden');
+    function closeModal() { document.getElementById('editEmpModal').classList.add('hidden'); }
+    async function submitEditEmployee() {
+      const payload = { id: document.getElementById('editEmpId').value, nik: document.getElementById('editEmpNik').value, nama: document.getElementById('editEmpNama').value, bagian: document.getElementById('editEmpBagian').value, jabatan: document.getElementById('editEmpJabatan').value, status: document.getElementById('editEmpStatus').value, shift: document.getElementById('editEmpShift').value };
+      const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'saveEmployee', empObj: payload, adminUser: loggedInAdmin.username }) });
+      const data = await res.json(); alert(data.message); closeModal(); loadAdminData();
     }
-
-    function submitEditEmployee() {
-      const payload = {
-        id: document.getElementById('editEmpId').value,
-        nik: document.getElementById('editEmpNik').value,
-        nama: document.getElementById('editEmpNama').value,
-        bagian: document.getElementById('editEmpBagian').value,
-        jabatan: document.getElementById('editEmpJabatan').value,
-        status: document.getElementById('editEmpStatus').value,
-        shift: document.getElementById('editEmpShift').value
-      };
-      google.script.run.withSuccessHandler(function(res) {
-        alert(res.message);
-        closeModal();
-        loadAdminData();
-      }).saveEmployee(payload, loggedInAdmin.username);
-    }
-
-    function saveAdminSettings() {
-      const inputs = document.querySelectorAll('.setting-input');
-      const newSet = {};
-      inputs.forEach(function(inp) { newSet[inp.dataset.key] = inp.value; });
-      google.script.run.withSuccessHandler(function(res) {
-        alert(res.message);
-        appSettings = newSet;
-      }).updateSettings(newSet, loggedInAdmin.username);
-    }
+    async function saveAdminSettings(btn) {
   </script>
 </body>
 </html>
